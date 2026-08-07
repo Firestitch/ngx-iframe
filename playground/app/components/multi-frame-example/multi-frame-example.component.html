@@ -1,0 +1,26 @@
+<p class="example-note">
+  Both frames are sandboxed to an opaque origin, so both are reporting over the
+  same page-wide <code>message</code> bus. Add blocks to one and the other must
+  not move: messages are matched to the frame that sent them by
+  <code>event.source</code>, not merely by their content.
+</p>
+
+<div class="example-columns">
+  <div>
+    <div class="example-readout">Left: <strong>{{ leftHeight() }}px</strong></div>
+    <fs-iframe
+      [html]="left"
+      [sandBox]="'allow-scripts'"
+      (heightChange)="leftHeight.set($event)">
+    </fs-iframe>
+  </div>
+
+  <div>
+    <div class="example-readout">Right: <strong>{{ rightHeight() }}px</strong></div>
+    <fs-iframe
+      [html]="right"
+      [sandBox]="'allow-scripts'"
+      (heightChange)="rightHeight.set($event)">
+    </fs-iframe>
+  </div>
+</div>

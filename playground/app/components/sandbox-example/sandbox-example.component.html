@@ -1,0 +1,24 @@
+<p class="example-note">
+  <code>sandbox="allow-scripts"</code> with no <code>allow-same-origin</code>,
+  which puts the document at an <strong>opaque origin</strong>. The host cannot
+  measure it at any price, so the engine is serialised into the frame and
+  reports back over <code>postMessage</code>.
+</p>
+
+<p class="example-note">
+  Identical content and identical behaviour to the example above, reached a
+  completely different way. Granting both sandbox tokens to avoid this would
+  not be a sandbox at all — the frame could then remove its own
+  <code>sandbox</code> attribute.
+</p>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height() }}px</strong>
+  &nbsp;·&nbsp; messages received: <strong>{{ messages() }}</strong>
+</div>
+
+<fs-iframe
+  [html]="html"
+  [sandBox]="'allow-scripts'"
+  (heightChange)="heightChanged($event)">
+</fs-iframe>

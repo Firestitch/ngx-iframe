@@ -1,0 +1,45 @@
+<p class="example-note">
+  Add four or five blocks, then remove them one at a time and watch the
+  reported height. Most methods here shrink back correctly — the one that does
+  not is <code>Document element scroll</code>, which sticks at its high-water
+  mark, because the root's scroll height is never less than the frame's own
+  viewport and the frame is already that tall. <code>Max</code> includes it and
+  inherits the same ratchet.
+</p>
+
+<div class="example-controls">
+  <label>
+    Method
+    <select (change)="methodChanged($event)">
+      @for (item of methods; track item.value) {
+        <option [value]="item.value" [selected]="item.value === method()">
+          {{ item.name }}
+        </option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Min height
+    <input type="number" min="0" step="50" [value]="floor()" (change)="floorChanged($event)">
+  </label>
+
+  <label>
+    Max height
+    <input type="number" min="0" step="50" [value]="ceiling()" (change)="ceilingChanged($event)">
+  </label>
+</div>
+
+<p class="example-note">{{ description }}</p>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height() }}px</strong>
+</div>
+
+<fs-iframe
+  [html]="html"
+  [heightMethod]="method()"
+  [minHeight]="floor()"
+  [maxHeight]="ceiling()"
+  (heightChange)="height.set($event)">
+</fs-iframe>

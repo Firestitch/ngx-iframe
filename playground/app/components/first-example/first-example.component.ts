@@ -15,6 +15,7 @@ export class FirstExampleComponent {
 
   public html;
   public styles;
+  public height = 0;
 
   constructor() {
     this.html = this._getHtml();

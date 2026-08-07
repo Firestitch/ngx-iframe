@@ -1,7 +1,45 @@
 <fs-examples [config]="config">
+
   <fs-example
-      name="IFrame Resizer and Emit Example"
+      name="Auto height — same origin"
+      componentName="auto-height-example">
+    <auto-height-example></auto-height-example>
+  </fs-example>
+
+  <fs-example
+      name="Auto height — sandboxed, opaque origin"
+      componentName="sandbox-example">
+    <sandbox-example></sandbox-example>
+  </fs-example>
+
+  <fs-example
+      name="Untrusted content — scripting disabled"
+      componentName="passive-example">
+    <passive-example></passive-example>
+  </fs-example>
+
+  <fs-example
+      name="Complete document via srcdoc"
+      componentName="srcdoc-example">
+    <srcdoc-example></srcdoc-example>
+  </fs-example>
+
+  <fs-example
+      name="Height methods, min and max"
+      componentName="height-method-example">
+    <height-method-example></height-method-example>
+  </fs-example>
+
+  <fs-example
+      name="Two frames, one message bus"
+      componentName="multi-frame-example">
+    <multi-frame-example></multi-frame-example>
+  </fs-example>
+
+  <fs-example
+      name="Remote sources — PDF, image and fixed height"
       componentName="first-example">
     <first-example></first-example>
   </fs-example>
+
 </fs-examples>

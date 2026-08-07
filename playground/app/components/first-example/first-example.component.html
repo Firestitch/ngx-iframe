@@ -1,20 +1,42 @@
-<h2>
-  PDF
-</h2>
-<fs-iframe [src]="'https://www.molsoncoors.com/sites/molsonco/files/How%20to%20Read%20Code%20Dates_vFinal%20%281%29_0.pdf'"></fs-iframe>
-<h2>
-  Image
-</h2>
+<p class="example-note">
+  A cross-origin <code>src</code> cannot be measured and does not report — the
+  remote document would have to include the guest script itself. These keep
+  whatever height CSS gives them, which is why the fixed-height case at the
+  bottom exists.
+</p>
+
+<h2>PDF</h2>
+<fs-iframe
+  [src]="'https://www.molsoncoors.com/sites/molsonco/files/How%20to%20Read%20Code%20Dates_vFinal%20%281%29_0.pdf'"
+  [height]="600">
+</fs-iframe>
+
+<h2>Image</h2>
+<p class="example-note">
+  An image <code>src</code> is wrapped in a document, so it IS measurable — the
+  frame sizes itself to the decoded image rather than to a guess.
+</p>
 <fs-iframe [src]="'https://robbreport.com/wp-content/uploads/2020/07/6-3.jpg?w=1000'"></fs-iframe>
-<h2>
-  HTML
-</h2>
+
+<h2>HTML with scripts stripped</h2>
+<p class="example-note">
+  <code>[scripts]="false"</code> removes script tags before the document is
+  built. The content below carries an <code>alert()</code> that must never
+  fire. Replacing the HTML re-measures from scratch rather than keeping the
+  previous document's height.
+</p>
 <fs-iframe
   [html]="html"
   [styles]="styles"
   [scripts]="false"
+  (heightChange)="height = $event"
   (loaded)="loaded($event)">
 </fs-iframe>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height }}px</strong>
+</div>
+
 <button (click)="changeHtml()">
   Change HTML
 </button>

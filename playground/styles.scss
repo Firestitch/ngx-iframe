@@ -1,2 +1,93 @@
 @import './@firestitch/component-tools/assets/playground.scss';
 @import '@firestitch/message/styles';
+
+.example-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555;
+  max-width: 760px;
+  margin: 0 0 12px;
+
+  code {
+    background: #f0f0f3;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 12px;
+  }
+}
+
+.example-readout {
+  display: inline-block;
+  font-size: 13px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: #1f2430;
+  color: #d7e0ff;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+
+  strong {
+    color: #8fd694;
+  }
+}
+
+.example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #666;
+  }
+
+  select,
+  input {
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    min-width: 140px;
+  }
+
+  .example-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+
+    input {
+      min-width: 0;
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+.example-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// The frames themselves, so a mis-sized one is obvious rather than invisible
+// against the page.
+fs-iframe {
+  display: block;
+  border: 1px solid #d5d5dd;
+  border-radius: 4px;
+  overflow: hidden;
+}

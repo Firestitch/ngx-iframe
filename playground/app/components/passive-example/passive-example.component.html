@@ -1,0 +1,22 @@
+<p class="example-note">
+  <code>sandbox="allow-same-origin"</code> with <strong>no</strong>
+  <code>allow-scripts</code> — how untrusted content is rendered when it only
+  needs to be read. The document contains a script that tries to turn its
+  heading red; if the heading is black, the sandbox held.
+</p>
+
+<p class="example-note">
+  Nothing is injected here, because nothing injected could run. The height is
+  still tracked: open the disclosure, or wait for the image to decode. Both
+  change the height with no JavaScript anywhere in the frame.
+</p>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height() }}px</strong>
+</div>
+
+<fs-iframe
+  [html]="html"
+  [sandBox]="'allow-same-origin'"
+  (heightChange)="heightChanged($event)">
+</fs-iframe>

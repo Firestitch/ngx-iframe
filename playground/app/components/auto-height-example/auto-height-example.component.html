@@ -1,0 +1,43 @@
+<p class="example-note">
+  Same-origin with scripts allowed. No guest script is injected and nothing is
+  polled — the host reaches <code>contentDocument</code> and observes it
+  directly. Every button below lives <strong>inside</strong> the frame.
+</p>
+
+<p class="example-note">
+  <strong>Remove block</strong> is the one to watch, and the next example over
+  is where it goes wrong: measure with
+  <code>documentElement.scrollHeight</code> and the frame grows to fit new
+  content but never comes back down, because that value is never less than the
+  frame's own viewport — which is whatever it last reported.
+</p>
+
+<p class="example-note">
+  Untick <strong>Hide scrollbar</strong> and load an image or two. The scrollbar
+  flickers in on every load, and it does more than flicker: it takes width from
+  the content, which re-wraps taller, which grows the frame, which removes the
+  scrollbar again. An auto-sized frame is meant to be exactly as tall as its
+  content, so the scrollbar is only ever a transient — and it is hidden by
+  default. Measurement is unaffected: <code>scrollHeight</code> and rect
+  geometry both still see the full content.
+</p>
+
+<div class="example-controls">
+  <label class="example-check">
+    <input
+      type="checkbox"
+      [checked]="hideScrollbar()"
+      (change)="scrollbarToggled($event)">
+    Hide scrollbar
+  </label>
+</div>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height() }}px</strong>
+</div>
+
+<fs-iframe
+  [html]="html"
+  [hideScrollbar]="hideScrollbar()"
+  (heightChange)="heightChanged($event)">
+</fs-iframe>

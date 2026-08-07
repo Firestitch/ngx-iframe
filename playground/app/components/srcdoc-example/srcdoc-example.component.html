@@ -1,0 +1,23 @@
+<p class="example-note">
+  A full document — doctype, head, its own styles — handed over as
+  <code>[srcdoc]</code> and rendered verbatim. <code>[html]</code> would have
+  wrapped it in the package's default stylesheet; a document that states its
+  own typography did not ask for that.
+</p>
+
+<p class="example-note">
+  Content is delivered by <code>srcdoc</code> rather than a Blob URL
+  throughout. A Blob inherits the origin of whoever created it, so
+  <code>blob:</code> plus <code>allow-same-origin</code> hands untrusted markup
+  the embedding application's origin. There is also no object URL to leak.
+</p>
+
+<div class="example-readout">
+  Reported height: <strong>{{ height() }}px</strong>
+</div>
+
+<fs-iframe
+  [srcdoc]="document"
+  [sandBox]="'allow-scripts'"
+  (heightChange)="heightChanged($event)">
+</fs-iframe>
